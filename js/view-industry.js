@@ -1,4 +1,4 @@
-import { D, SEGS, SCALE, mix, shortName, titleCase, esc, int, compact, pct, signedPct, signedPP, change, tone, arrow } from './data.js';
+import { D, SEGS, nameCell, logo, SCALE, mix, shortName, titleCase, esc, int, compact, pct, signedPct, signedPP, change, tone, arrow } from './data.js';
 import { lineChart, scatterChart, legend } from './charts.js';
 
 const state = { back: 4, seg: 't', small: false };
@@ -26,7 +26,7 @@ function moverList(rows, k, p0, kind) {
   if (!rows.length) return '<p class="empty">No broker fits these settings.</p>';
   const max = Math.max(...rows.map((r) => Math.abs(r.d)));
   return '<ol class="movers">' + rows.map((r) => `<li>
-      <a href="#/broker/${r.b.id}" title="${esc(titleCase(r.b.n))}">${esc(shortName(r.b))}</a>
+      <a href="#/broker/${r.b.id}" title="${esc(titleCase(r.b.n))}">${logo(r.b, 18)}${esc(shortName(r.b))}</a>
       <span class="pp">${signedPP(r.d)}</span>
       <span class="track"><span class="bar ${kind}" style="width:${Math.max(1, (Math.abs(r.d) / max) * 100).toFixed(1)}%"></span></span>
       <small>${compact(r.b[k][p0] || 0)} to ${compact(r.b[k][D.last] || 0)} clients, share ${pct((r.b[k][p0] || 0) / D.ind[k][p0])} to ${pct((r.b[k][D.last] || 0) / D.ind[k][D.last])}</small>
@@ -124,12 +124,12 @@ export function renderIndustry(view) {
     return z / a - 1 >= 0.3 && b.f[L] > b.f[p2] && mix(z, b.f[L]) - mix(a, b.f[p2]) >= 0.03;
   }).sort((x, y) => y.t[L] / y.t[p2] - x.t[L] / x.t[p2]);
   view.querySelector('#flags').innerHTML = `<table><thead><tr><th>Broker</th><th>Total clients, ${P[p2]}</th><th>Total clients, ${P[L]}</th><th>Growth</th><th>Trading F&O, ${P[p2]}</th><th>Trading F&O, ${P[L]}</th></tr></thead><tbody>${
-    flagged.map((b) => `<tr><th><a href="#/broker/${b.id}">${esc(b.a ? `${b.a} (${titleCase(b.n)})` : titleCase(b.n))}</a></th><td>${int(b.t[p2])}</td><td>${int(b.t[L])}</td><td>${signedPct(b.t[L] / b.t[p2] - 1)}</td><td>${pct(mix(b.t[p2], b.f[p2]))}</td><td>${pct(mix(b.t[L], b.f[L]))}</td></tr>`).join('')
+    flagged.map((b) => `<tr><th><a href="#/broker/${b.id}">${nameCell(b)}</a></th><td>${int(b.t[p2])}</td><td>${int(b.t[L])}</td><td>${signedPct(b.t[L] / b.t[p2] - 1)}</td><td>${pct(mix(b.t[p2], b.f[p2]))}</td><td>${pct(mix(b.t[L], b.f[L]))}</td></tr>`).join('')
     || '<tr><td colspan="6">No broker meets all three tests in this window.</td></tr>'}</tbody></table>`;
 
   view.querySelector('#top').innerHTML = `<table><thead><tr><th>Rank</th><th style="text-align:left">Broker</th><th>Total clients</th><th>Market share</th><th>Six-month change</th><th>Two-year change</th><th>F&O clients</th><th>Trading F&O</th></tr></thead><tbody>${
     D.brokers.slice(0, 25).map((b, i) => {
       const c6 = change(b.t[L], b.t[L - 1]), c24 = change(b.t[L], b.t[L - 4]);
-      return `<tr><td class="rank">${i + 1}</td><th><a href="#/broker/${b.id}">${esc(b.a ? `${b.a} (${titleCase(b.n)})` : titleCase(b.n))}</a></th><td>${int(b.t[L])}</td><td>${pct(b.t[L] / I.t[L])}</td><td class="${tone(c6)}">${signedPct(c6)}</td><td class="${tone(c24)}">${signedPct(c24)}</td><td>${int(b.f[L])}</td><td>${pct(mix(b.t[L], b.f[L]))}</td></tr>`;
+      return `<tr><td class="rank">${i + 1}</td><th><a href="#/broker/${b.id}">${nameCell(b)}</a></th><td>${int(b.t[L])}</td><td>${pct(b.t[L] / I.t[L])}</td><td class="${tone(c6)}">${signedPct(c6)}</td><td class="${tone(c24)}">${signedPct(c24)}</td><td>${int(b.f[L])}</td><td>${pct(mix(b.t[L], b.f[L]))}</td></tr>`;
     }).join('')}</tbody></table>`;
 }

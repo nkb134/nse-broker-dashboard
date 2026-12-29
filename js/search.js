@@ -1,6 +1,6 @@
 // Type-ahead broker picker, used by the header search and the compare view.
 
-import { D, search, titleCase, compact, esc } from './data.js';
+import { D, search, logo, titleCase, compact, esc } from './data.js';
 
 export function attachSearch(input, list, onPick) {
   let hits = [], active = -1;
@@ -9,8 +9,8 @@ export function attachSearch(input, list, onPick) {
   const paint = () => {
     list.innerHTML = hits.length
       ? hits.map((b, i) => `<li role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${i === active}">
-          <span class="who"><b>${esc(b.a ? `${b.a} (${titleCase(b.n)})` : titleCase(b.n))}</b>
-          <small>Member code ${esc(b.c || '–')}${b.s ? ', ' + esc(b.s) : ''}</small></span>
+          ${logo(b, 24)}<span class="who"><b>${esc(b.a || titleCase(b.n))}</b>
+          <small>${b.a ? esc(titleCase(b.n)) + ', member code' : 'Member code'} ${esc(b.c || '–')}${b.s ? ', ' + esc(b.s) : ''}</small></span>
           <span class="num">${b.t[D.last] == null ? 'no data' : compact(b.t[D.last]) + ' clients'}</span></li>`).join('')
       : '<li class="none">No broker matches that. Try part of the registered name or the member code.</li>';
     list.hidden = false;

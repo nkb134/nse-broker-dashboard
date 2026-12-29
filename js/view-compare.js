@@ -1,4 +1,4 @@
-import { D, SEGS, share, mix, shortName, titleCase, esc, int, pct, compact, signedPct, change, tone, ordinal } from './data.js';
+import { D, SEGS, nameCell, logo, share, mix, shortName, titleCase, esc, int, pct, compact, signedPct, change, tone, ordinal } from './data.js';
 import { lineChart, legend } from './charts.js';
 import { attachSearch } from './search.js';
 
@@ -28,7 +28,7 @@ export function renderCompare(view, ids) {
   view.innerHTML = `
     <h1 class="name">Compare brokers</h1>
     <p class="lede">Put up to four brokers on the same chart.</p>
-    <ul class="chips">${brokers.map((b) => `<li><i style="background:var(${COLORS[slots.get(b.id)]})"></i><a href="#/broker/${b.id}" style="color:inherit;text-decoration:none">${esc(shortName(b))}</a><button type="button" data-rm="${b.id}" aria-label="Remove ${esc(shortName(b))}">×</button></li>`).join('')}</ul>
+    <ul class="chips">${brokers.map((b) => `<li><i style="background:var(${COLORS[slots.get(b.id)]})"></i><a href="#/broker/${b.id}" style="color:inherit;text-decoration:none">${logo(b, 16)}${esc(shortName(b))}</a><button type="button" data-rm="${b.id}" aria-label="Remove ${esc(shortName(b))}">×</button></li>`).join('')}</ul>
     ${current.length < MAX ? `<div class="adder search"><label class="sr-only" for="add">Add a broker</label><input id="add" type="search" autocomplete="off" placeholder="Add a broker by name, app or member code" role="combobox" aria-expanded="false" aria-controls="add-list"><ul id="add-list" class="results" role="listbox" hidden></ul></div>` : ''}
     ${brokers.length ? `
     <section class="section">
@@ -41,7 +41,7 @@ export function renderCompare(view, ids) {
         <thead><tr><th>Broker</th><th>Total clients</th><th>Six-month change</th><th>Two-year change</th><th>Market share</th><th>Rank</th><th>Equity clients</th><th>F&O clients</th><th>Trading F&O</th></tr></thead>
         <tbody>${brokers.map((b) => {
           const c6 = change(b.t[L], b.t[L - 1]), c24 = change(b.t[L], b.t[L - 4]);
-          return `<tr><th><a href="#/broker/${b.id}">${esc(b.a ? `${b.a} (${titleCase(b.n)})` : titleCase(b.n))}</a></th><td>${int(b.t[L])}</td><td class="${tone(c6)}">${signedPct(c6)}</td><td class="${tone(c24)}">${signedPct(c24)}</td><td>${pct(share(b, 't', L))}</td><td>${ordinal(b.r.t[L])}</td><td>${int(b.e[L])}</td><td>${int(b.f[L])}</td><td>${pct(mix(b.t[L], b.f[L]))}</td></tr>`;
+          return `<tr><th><a href="#/broker/${b.id}">${nameCell(b)}</a></th><td>${int(b.t[L])}</td><td class="${tone(c6)}">${signedPct(c6)}</td><td class="${tone(c24)}">${signedPct(c24)}</td><td>${pct(share(b, 't', L))}</td><td>${ordinal(b.r.t[L])}</td><td>${int(b.e[L])}</td><td>${int(b.f[L])}</td><td>${pct(mix(b.t[L], b.f[L]))}</td></tr>`;
         }).join('')}</tbody>
       </table></div>
     </section>` : '<p class="empty">Search above to add the first broker, or open a broker and choose "Compare with others".</p>'}`;

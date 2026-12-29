@@ -1,4 +1,4 @@
-import { D, SEGS, share, mix, titleCase, esc, int, compact, pct, signedPct, signedPP, change, tone, arrow, ordinal } from './data.js';
+import { D, SEGS, logo, share, mix, titleCase, esc, int, compact, pct, signedPct, signedPP, change, tone, arrow, ordinal } from './data.js';
 import { lineChart, legend } from './charts.js';
 import { compareIds } from './view-compare.js';
 
@@ -12,7 +12,7 @@ export function renderBroker(view, b) {
   const head = `
     <div class="head-row">
       <div>
-        <h1 class="name">${esc(b.a ? `${b.a}` : name)}</h1>
+        <h1 class="name">${logo(b, 40)}${esc(b.a || name)}</h1>
         <p class="meta">${b.a ? `<span>${esc(name)}</span>` : ''}<span>Member code ${esc(b.c || '–')}</span><span>SEBI ${esc(b.s || '–')}</span>${b.x ? '<span>No longer in the NSE directory</span>' : ''}</p>
       </div>
       <a class="btn" href="#/compare/${[...new Set([...compareIds(), b.id])].slice(-4).join(',')}">Compare with others</a>

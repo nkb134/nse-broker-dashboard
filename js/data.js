@@ -27,7 +27,7 @@ export async function load() {
     }
   }
   for (const b of raw.brokers) {
-    b.hay = [b.n, b.a || '', b.c || '', b.s || ''].join(' ').toLowerCase();
+    b.hay = [b.n, b.a || '', b.k || '', b.c || '', b.s || ''].join(' ').toLowerCase();
     b.hasData = SEGS.some(({ k }) => b[k].some((v) => v != null));
   }
   D = {
@@ -41,6 +41,9 @@ export async function load() {
 export const share = (b, k, p) => (b[k][p] == null || !D.ind[k][p] ? null : b[k][p] / D.ind[k][p]);
 export const mix = (t, f) => (t ? f / t : null); // F&O clients as a share of total
 export const displayName = (b) => (b.a ? `${b.a} (${titleCase(b.n)})` : titleCase(b.n));
+export const logo = (b, size = 20) => (b.l ? `<img class="logo" src="img/logos/${esc(b.l)}" width="${size}" height="${size}" alt="" loading="lazy">` : '');
+// Logo, brand, and the registered name underneath when the brand differs from it.
+export const nameCell = (b) => `<span class="bn">${logo(b)}<span>${esc(b.a || titleCase(b.n))}${b.a ? `<small>${esc(titleCase(b.n))}</small>` : ''}</span></span>`;
 export const shortName = (b) => b.a || titleCase(b.n).replace(/\s+(Private Limited|Pvt\.? ?Ltd\.?|Limited|Ltd\.?|\(P\) Ltd\.?)$/i, '');
 
 const KEEP_UPPER = new Set(['LLP', 'HDFC', 'ICICI', 'SBICAP', 'IIFL', 'JM', 'NJ', 'SMC', 'HSBC', 'DSP', 'BNP', 'IDBI', 'LKP', 'AG', 'N.A.', 'IFSC', 'KIFS', 'SSJ', 'RKSV']);
